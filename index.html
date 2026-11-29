@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f20">
+    <title>SmartCharge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">⚡ SmartCharge</div>
+    <button class="profile-btn" aria-label="Profile">👤</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <p class="small-text">SMART BATTERY SHARING PLATFORM</p>
+        <h1>Share Your Power.</h1>
+        <p class="subtitle">
+            Connect devices. Share energy. Stay connected.
+        </p>
+    </section>
+
+    <section class="battery-card">
+        <div class="card-heading">
+            <span>MY BATTERY</span>
+            <span class="status-dot">● DEMO</span>
+        </div>
+
+        <div class="battery-display">
+            <span id="batteryLevel">--</span><span>%</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="batteryBar" class="progress-fill"></div>
+        </div>
+
+        <p id="batteryMessage" class="battery-message">
+            Checking battery...
+        </p>
+
+        <button id="checkBattery" class="secondary-btn">
+            Check Battery
+        </button>
+    </section>
+
+    <section class="section">
+        <h2>Choose Your Mode</h2>
+
+        <div class="mode-grid">
+            <button class="mode-card" data-mode="donor">
+                <span class="mode-icon">⚡</span>
+                <strong>Donor Mode</strong>
+                <small>Share Power</small>
+            </button>
+
+            <button class="mode-card" data-mode="receiver">
+                <span class="mode-icon">🔋</span>
+                <strong>Receiver Mode</strong>
+                <small>Request Power</small>
+            </button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Connection Methods</h2>
+
+        <div class="connection-grid">
+            <button class="connection-card" data-method="wireless">
+                <span>📡</span>
+                <strong>Wireless</strong>
+                <small>Reverse charging support required</small>
+            </button>
+
+            <button class="connection-card" data-method="usb">
+                <span>🔌</span>
+                <strong>USB Cable</strong>
+                <small>Compatible hardware required</small>
+            </button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Smart Features</h2>
+
+        <div class="feature-list">
+
+            <button class="feature-item" data-action="qr">
+                <span>▦</span>
+                <span>
+                    <strong>QR Scanner</strong>
+                    <small>Connect another device</small>
+                </span>
+                <span>›</span>
+            </button>
+
+            <button class="feature-item" data-action="limit">
+                <span>％</span>
+                <span>
+                    <strong>Share Limit</strong>
+                    <small>Set your battery sharing limit</small>
+                </span>
+                <span>›</span>
+            </button>
+
+            <button class="feature-item" data-action="history">
+                <span>◷</span>
+                <span>
+                    <strong>Sharing History</strong>
+                    <small>View previous sessions</small>
+                </span>
+                <span>›</span>
+            </button>
+
+            <button class="feature-item" data-action="compatibility">
+                <span>✓</span>
+                <span>
+                    <strong>Device Compatibility</strong>
+                    <small>Check charging support</small>
+                </span>
+                <span>›</span>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- QR CODE SECTION -->
+    <section class="section qr-section" id="qrSection">
+
+        <h2>QR Code Connection</h2>
+
+        <div class="qr-card">
+            <h3>Generate Your QR Code</h3>
+            <p>Create a demo code for another device.</p>
+
+            <button id="generateQR" class="primary-btn">
+                Generate QR Code
+            </button>
+
+            <div id="qrCode"></div>
+
+            <p id="qrStatus" class="qr-status">
+                No QR Code generated yet.
+            </p>
+        </div>
+
+        <div class="qr-card">
+            <h3>Scan Another Device</h3>
+            <p>Scan a SmartCharge QR Code.</p>
+
+            <button id="startScanner" class="primary-btn">
+                Start QR Scanner
+            </button>
+
+            <button id="stopScanner" class="secondary-btn">
+                Stop Scanner
+            </button>
+
+            <div id="qr-reader"></div>
+
+            <p id="scanResult" class="qr-status">
+                Scanner is not active.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="notice">
+      
+<!-- DEVICE PAIRING SYSTEM -->
+
+<section class="section" id="pairingSection">
+
+    <h2>Device Pairing</h2>
+
+    <div class="pairing-card">
+
+        <h3>Connect Another Device</h3>
+
+        <p>Enter a SmartCharge Demo Device Code.</p>
+
+        <input
+            type="text"
+            id="pairingCode"
+            class="pairing-input"
+            placeholder="SMARTCHARGE-DEMO-XXXXXXXX"
+        >
+
+        <button id="requestConnection" class="primary-btn">
+            Request Connection
+        </button>
+
+        <p id="pairingStatus" class="pairing-status">
+            No connection request.
+        </p>
+
+    </div>
+
+    <div class="pairing-card">
+
+        <h3>Donor Approval</h3>
+
+        <p>Review and approve the demo connection request.</p>
+
+        <button id="approveConnection" class="primary-btn" disabled>
+            Approve Connection
+        </button>
+
+        <button id="rejectConnection" class="secondary-btn" disabled>
+            Reject Request
+        </button>
+
+        <button id="disconnectDevice" class="secondary-btn" disabled>
+            Disconnect Device
+        </button>
+
+        <p id="connectionStatus" class="pairing-status">
+            Device not connected.
+        </p>
+
+    </div>
+
+</section>
+
+        <strong>Important Safety Notice</strong>
+        <p>
+            SmartCharge is currently a software prototype.
+            Actual power transfer requires compatible device hardware.
+            QR scanning only identifies a demo device.
+            No real battery power is transferred.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>SmartCharge © 2026</p>
+    <p>Share Power. Share Possibilities.</p>
+</footer>
+<!-- QR Code Generator Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<!-- PeerJS Online Pairing Library -->
+<script src="https://unpkg.com"></script>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+
+<!-- Device Pairing System -->
+<script src="pairing.js"></script>
+
+</body>
+</html>
+<!-- QR Code Generator Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
+<script src="pairing.js"></script>
