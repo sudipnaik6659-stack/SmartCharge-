@@ -24,11 +24,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Create a unique Online ID for this device
     const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
     const myDeviceId = "SMARTCHARGE-ONLINE-" + randomPart;
 
-    // Show this device's ID right above the input box so the user can copy/share it
     const myIdBox = document.createElement("div");
     myIdBox.style.marginBottom = "12px";
     myIdBox.style.padding = "10px";
@@ -60,20 +58,18 @@ document.addEventListener("DOMContentLoaded", function () {
     rejectBtn.disabled = true;
     disconnectBtn.disabled = true;
 
-    // Check if PeerJS loaded properly
     if (typeof Peer === "undefined") {
         pairingStatus.textContent = "Internet connection required for online pairing.";
         myOwnPeerIdSpan.textContent = "Offline";
         return;
     }
 
-    // Initialize PeerJS connection
     peer = new Peer(myDeviceId);
 
     peer.on("open", function (id) {
         myOwnPeerIdSpan.textContent = id;
         pairingStatus.textContent = "Online and ready to pair.";
-        window.smartChargeOnlineId = id; // Available for QR generator if needed
+        window.smartChargeOnlineId = id;
     });
 
     peer.on("error", function (err) {
@@ -82,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
         requestBtn.disabled = false;
     });
 
-    // RECEIVING AN INCOMING CONNECTION (DONOR SIDE)
+    // INCOMING CONNECTION (DONOR SIDE)
     peer.on("connection", function (conn) {
         if (connected || activeConnection) {
             conn.on("open", function () {
@@ -100,10 +96,10 @@ document.addEventListener("DOMContentLoaded", function () {
         rejectBtn.disabled = false;
         requestBtn.disabled = true;
 
-        setupConnectionListeners(conn, false);
+        setupConnectionListeners(conn);
     });
 
-    // SENDING A CONNECTION REQUEST (RECEIVER SIDE)
+    // SEND CONNECTION REQUEST (RECEIVER SIDE)
     requestBtn.addEventListener("click", function () {
         const targetCode = codeInput.value.trim().toUpperCase();
 
@@ -134,10 +130,10 @@ document.addEventListener("DOMContentLoaded", function () {
             pairingStatus.textContent = "Request sent! Waiting for approval...";
         });
 
-        setupConnectionListeners(conn, true);
+        setupConnectionListeners(conn);
     });
 
-    // APPROVE CONNECTION (DONOR SIDE)
+    // APPROVE CONNECTION
     approveBtn.addEventListener("click", function () {
         if (!activeConnection) {
             pairingStatus.textContent = "No pending connection request.";
@@ -155,29 +151,23 @@ document.addEventListener("DOMContentLoaded", function () {
         disconnectBtn.disabled = false;
     });
 
-    // REJECT CONNECTION (DONOR SIDE)
+    // REJECT CONNECTION
     rejectBtn.addEventListener("click", function () {
-        if (!activeConnection) {
-            return;
-        }
+        if (!activeConnection) return;
 
         activeConnection.send({ type: "REJECTED" });
         setTimeout(function () {
-            if (activeConnection) {
-                activeConnection.close();
-            }
+            if (activeConnection) activeConnection.close();
             resetPairingState("Connection request rejected.");
         }, 300);
     });
 
-    // DISCONNECT (BOTH SIDES)
+    // DISCONNECT
     disconnectBtn.addEventListener("click", function () {
         if (activeConnection) {
             activeConnection.send({ type: "DISCONNECT" });
             setTimeout(function () {
-                if (activeConnection) {
-                    activeConnection.close();
-                }
+                if (activeConnection) activeConnection.close();
                 resetPairingState("Disconnected successfully.");
             }, 300);
         } else {
@@ -185,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    function setupConnectionListeners(conn, isRequester) {
+    function setupConnectionListeners(conn) {
         conn.on("data", function (data) {
             if (!data || !data.type) return;
 

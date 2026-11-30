@@ -1,18 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="LTAiOBfj0m1Kio1bw2LvOJWoRWo0u9hlVMx4QQHnmwY" />
-    <title>SmartCharge</title>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080f20">
     <title>SmartCharge</title>
     <link rel="stylesheet" href="style.css">
-</>
+</head>
 <body>
 
 <header class="header">
@@ -33,7 +28,7 @@
     <section class="battery-card">
         <div class="card-heading">
             <span>MY BATTERY</span>
-            <span class="status-dot">● DEMO</span>
+            <span class="status-dot">● ONLINE</span>
         </div>
 
         <div class="battery-display">
@@ -140,7 +135,7 @@
 
         <div class="qr-card">
             <h3>Generate Your QR Code</h3>
-            <p>Create a demo code for another device.</p>
+            <p>Create an online code for another device.</p>
 
             <button id="generateQR" class="primary-btn">
                 Generate QR Code
@@ -174,69 +169,51 @@
 
     </section>
 
+    <!-- DEVICE PAIRING SYSTEM -->
+    <section class="section" id="pairingSection">
+        <h2>Device Pairing</h2>
+
+        <div class="qr-card">
+            <h3>Connect Another Device</h3>
+            <p>Enter a SmartCharge Online Device Code.</p>
+
+            <input type="text" id="pairingCode" placeholder="SMARTCHARGE-ONLINE-XXXXXX" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff;">
+
+            <button id="requestConnection" class="primary-btn">
+                Request Connection
+            </button>
+
+            <p id="pairingStatus" class="qr-status">
+                No connection request.
+            </p>
+        </div>
+
+        <div class="qr-card">
+            <h3>Donor Approval</h3>
+            <p>Review and approve the online connection request.</p>
+
+            <button id="approveConnection" class="primary-btn">
+                Approve Connection
+            </button>
+
+            <button id="rejectConnection" class="secondary-btn">
+                Reject Request
+            </button>
+
+            <button id="disconnectDevice" class="secondary-btn">
+                Disconnect Device
+            </button>
+
+            <p id="connectionStatus" class="qr-status">
+                Device not connected.
+            </p>
+        </div>
+    </section>
+
     <section class="notice">
-      
-<!-- DEVICE PAIRING SYSTEM -->
-
-<section class="section" id="pairingSection">
-
-    <h2>Device Pairing</h2>
-
-    <div class="pairing-card">
-
-        <h3>Connect Another Device</h3>
-
-        <p>Enter a SmartCharge Demo Device Code.</p>
-
-        <input
-            type="text"
-            id="pairingCode"
-            class="pairing-input"
-            placeholder="SMARTCHARGE-DEMO-XXXXXXXX"
-        >
-
-        <button id="requestConnection" class="primary-btn">
-            Request Connection
-        </button>
-
-        <p id="pairingStatus" class="pairing-status">
-            No connection request.
-        </p>
-
-    </div>
-
-    <div class="pairing-card">
-
-        <h3>Donor Approval</h3>
-
-        <p>Review and approve the demo connection request.</p>
-
-        <button id="approveConnection" class="primary-btn" disabled>
-            Approve Connection
-        </button>
-
-        <button id="rejectConnection" class="secondary-btn" disabled>
-            Reject Request
-        </button>
-
-        <button id="disconnectDevice" class="secondary-btn" disabled>
-            Disconnect Device
-        </button>
-
-        <p id="connectionStatus" class="pairing-status">
-            Device not connected.
-        </p>
-
-    </div>
-
-</section>
-
-        <strong>Important Safety Notice</strong>
+        <h3>Important Safety Notice</h3>
         <p>
-            SmartCharge is currently a software prototype.
-            Actual power transfer requires compatible device hardware.
-            QR scanning only identifies a demo device.
-            No real battery power is transferred.
+            SmartCharge is currently a software prototype. Actual power transfer requires compatible device hardware (OTG/Reverse Charging). Online pairing connects devices over the internet for session control.
         </p>
     </section>
 
@@ -246,11 +223,12 @@
     <p>SmartCharge © 2026</p>
     <p>Share Power. Share Possibilities.</p>
 </footer>
+
 <!-- QR Code Generator Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cloudflare.com"></script>
 
 <!-- QR Scanner Library -->
-<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://unpkg.com"></script>
 
 <!-- PeerJS Online Pairing Library -->
 <script src="https://unpkg.com"></script>
@@ -263,15 +241,3 @@
 
 </body>
 </html>
-<!-- QR Code Generator Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-<!-- QR Scanner Library -->
-<script src="https://unpkg.com/html5-qrcode"></script>
-
-<!-- Main JavaScript -->
-<script src="script.js"></script>
-
-</body>
-</html>
-<script src="pairing.js"></script>
