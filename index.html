@@ -6,6 +6,7 @@
     <meta name="google-site-verification" content="LTAiOBfj0m1Kio1bw2LvOJWoRWo0u9hlVMx4QQHnmwY" />
     <meta name="theme-color" content="#080f20">
     <title>SmartCharge</title>
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,6 +24,9 @@
         <p class="subtitle">
             Connect devices. Share energy. Stay connected.
         </p>
+        <button id="installAppBtn" class="primary-btn" style="display:none; margin-top:12px;">
+            📲 Install SmartCharge App
+        </button>
     </section>
 
     <section class="battery-card">
@@ -238,6 +242,38 @@
 
 <!-- Device Pairing System -->
 <script src="pairing.js"></script>
+
+<!-- Register App Service Worker & Install Button -->
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function(err) {
+        console.log("SW error:", err);
+    });
+}
+
+let deferredPrompt;
+const installBtn = document.getElementById("installAppBtn");
+
+window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) {
+        installBtn.style.display = "inline-block";
+    }
+});
+
+if (installBtn) {
+    installBtn.addEventListener("click", function() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function() {
+                deferredPrompt = null;
+                installBtn.style.display = "none";
+            });
+        }
+    });
+}
+</script>
 
 </body>
 </html>
