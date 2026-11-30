@@ -1,23 +1,23 @@
 {
-  "id": "/SmartCharge-/",
+  "id": "https://sudipnaik6659-stack.github.io/SmartCharge-/",
   "name": "SmartCharge - Battery Sharing",
   "short_name": "SmartCharge",
   "description": "Smart Battery Sharing and Device Pairing Platform",
-  "start_url": "https://github.io",
-  "scope": "https://github.io",
+  "start_url": "https://sudipnaik6659-stack.github.io/SmartCharge-/",
+  "scope": "https://sudipnaik6659-stack.github.io/SmartCharge-/",
   "display": "standalone",
   "background_color": "#080f20",
   "theme_color": "#080f20",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://flaticon.com",
+      "src": "https://github.io",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://flaticon.com",
+      "src": "https://github.io",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
